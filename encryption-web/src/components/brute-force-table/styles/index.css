@@ -1,0 +1,19 @@
+.brute-force-table__text {
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.brute-force-table__score {
+  font-variant-numeric: tabular-nums;
+}
+
+.brute-force-table .brute-force-table__row--best > td {
+  background: color-mix(in srgb, var(--ant-color-success, #52C41A) 12%, transparent);
+  font-weight: 600;
+}
+
+.brute-force-table .ant-table-cell {
+  padding-block: 6px !important;
+}

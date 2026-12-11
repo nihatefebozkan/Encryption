@@ -1,0 +1,19 @@
+.panel {
+  min-width: 0;
+}
+
+.panel__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 620;
+}
+
+.panel__hint {
+  color: var(--ant-color-text-quaternary, #bfbfbf);
+  cursor: help;
+}
+
+.panel__hint:hover {
+  color: var(--ant-color-primary, #5B6CFF);
+}

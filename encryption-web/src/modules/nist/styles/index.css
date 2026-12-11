@@ -1,0 +1,127 @@
+.nist__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .nist__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nist__side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.nist__name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nist__standard {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ant-color-text-secondary, #8c8c8c);
+  font-size: 12px;
+}
+
+.nist__row {
+  cursor: pointer;
+}
+
+.nist__row--active > td {
+  background: var(--ant-color-primary-bg, rgba(91, 108, 255, 0.08)) !important;
+}
+
+.nist__note {
+  margin: 12px 0 0;
+  color: var(--ant-color-text-secondary, #8c8c8c);
+  font-size: 12px;
+  max-width: 90ch;
+}
+
+.nist__what {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.nist__tips {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--ant-color-fill-quaternary, rgba(140, 140, 140, 0.08));
+  font-size: 13px;
+}
+
+.nist__tips-head {
+  font-weight: 620;
+  margin-bottom: 6px;
+}
+
+.nist__tips li + li {
+  margin-top: 4px;
+}
+
+.nist__tips ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+  line-height: 1.6;
+}
+
+.nist__gap {
+  margin-bottom: 16px;
+}
+
+.nist__values {
+  margin-bottom: 16px;
+}
+
+.nist__values .ant-descriptions-item-label {
+  width: 38%;
+}
+
+.nist__measures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 560px) {
+  .nist__measures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nist__hex {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.nist__hex code,
+.nist__fingerprint {
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.nist__text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.nist__muted {
+  color: var(--ant-color-text-quaternary, #bfbfbf);
+}

@@ -1,0 +1,14 @@
+cd "$HOME\Desktop\Şifreleme\Encryption"
+
+@"
+# .NET derleme çıktıları
+bin/
+obj/
+.vs/
+*.user
+
+# Ön yüz: indirilen paketler ve derleme çıktısı
+node_modules/
+dist/
+*.local
+"@ | Set-Content -Encoding utf8 .gitignore

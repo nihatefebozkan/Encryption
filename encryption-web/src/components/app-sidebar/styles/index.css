@@ -1,0 +1,8 @@
+.app-sidebar {
+  padding: 8px;
+}
+
+.app-sidebar .ant-menu {
+  border-inline-end: none;
+  background: transparent;
+}

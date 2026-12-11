@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../Encryption.Core/Encryption.Core.csproj" />
+  <Project Path="../Encryption.Domain/Encryption.Domain.csproj" />
+  <Project Path="../Encryption.DataAccess/Encryption.DataAccess.csproj" />
+  <Project Path="../Encryption.Service/Encryption.Service.csproj" />
+  <Project Path="Encryption.API.csproj" />
+</Solution>

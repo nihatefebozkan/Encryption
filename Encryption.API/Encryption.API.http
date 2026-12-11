@@ -1,0 +1,123 @@
+@Encryption.API_HostAddress = http://localhost:5080
+
+### Menüdeki yöntemler
+GET {{Encryption.API_HostAddress}}/api/Algorithm/GetAll
+Accept: application/json
+
+### Parola ile şifrele (1 = MyFeistel, 2 = AES-GCM, 3 = ChaCha20-Poly1305)
+POST {{Encryption.API_HostAddress}}/api/Encryption/Encrypt
+Content-Type: application/json
+
+{
+  "algorithm": 1,
+  "password": "cok-gizli-parola",
+  "text": "Merhaba dünya"
+}
+
+### Çöz (yöntem seçilmez; zarfın başlığından anlaşılır)
+POST {{Encryption.API_HostAddress}}/api/Encryption/Decrypt
+Content-Type: application/json
+
+{
+  "cipherHex": "BURAYA share DEGERINI YAPISTIR",
+  "password": "cok-gizli-parola"
+}
+
+### Anahtar çifti üret (6 = RSA-3072, 7 = ML-KEM-768)
+POST {{Encryption.API_HostAddress}}/api/KeyPair/Generate
+Content-Type: application/json
+
+{
+  "algorithm": 6
+}
+
+### Açık anahtarla şifrele
+POST {{Encryption.API_HostAddress}}/api/KeyPair/Encrypt
+Content-Type: application/json
+
+{
+  "algorithm": 6,
+  "publicKey": "-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----",
+  "text": "Merhaba dünya"
+}
+
+### Tarihî şifre (4 = Sezar, 5 = Vigenère)
+POST {{Encryption.API_HostAddress}}/api/Classic/Run
+Content-Type: application/json
+
+{
+  "algorithm": 4,
+  "key": "3",
+  "text": "Merhaba dünya",
+  "decrypt": false
+}
+
+### NIST Standartları: algoritmalar ve bu makinede çalışıp çalışmadıkları
+GET {{Encryption.API_HostAddress}}/api/Nist/GetAll
+Accept: application/json
+
+### NIST: canlı çalıştır
+# algorithm: ml-kem | ml-dsa | slh-dsa | aes-gcm | hmac-sha256 | argon2id
+# tamper   : none | capsule | text | signature | ciphertext | tag | password | salt (algoritmaya göre)
+# variant  : yalnız slh-dsa için 128s | 128f
+POST {{Encryption.API_HostAddress}}/api/Nist/Run
+Content-Type: application/json
+
+{
+  "algorithm": "ml-dsa",
+  "text": "Merhaba dünya",
+  "tamper": "text"
+}
+
+### Kendi Şifreni Kur: yuvalar ve seçenekleri
+GET {{Encryption.API_HostAddress}}/api/Recipe/Options
+Accept: application/json
+
+### Tarifi önizle (şifrelemeden): zarf düzeni ve güvenlik özeti
+# keySource: 1 Argon2id | 2 PBKDF2 | 3 ML-KEM-768 | 4 RSA-3072
+# cipher   : 1 AES-256-GCM | 2 ChaCha20-Poly1305 | 3 kendi Feistel + HMAC
+# signature: 0 imzasız | 1 ML-DSA-65 | 2 SLH-DSA-128s | 3 SLH-DSA-128f
+POST {{Encryption.API_HostAddress}}/api/Recipe/Describe
+Content-Type: application/json
+
+{
+  "recipe": { "keySource": 1, "cipher": 1, "signature": 0 },
+  "textBytes": 13
+}
+
+### Gönderen için imza anahtarı üret (signature: 1 | 2 | 3)
+POST {{Encryption.API_HostAddress}}/api/Recipe/SigningKey
+Content-Type: application/json
+
+{
+  "signature": 1
+}
+
+### Tarifle şifrele (parolalı tarif; açık anahtarlıda "password" yerine "publicKey",
+### imzalı tarifte ayrıca "signingKey": gönderenin gizli imza anahtarı)
+POST {{Encryption.API_HostAddress}}/api/Recipe/Encrypt
+Content-Type: application/json
+
+{
+  "recipe": { "keySource": 1, "cipher": 1, "signature": 0 },
+  "text": "Merhaba dünya",
+  "password": "cok-gizli-parola"
+}
+
+### Tarifle çöz (tarif zarfın içinden okunur; açık anahtarlıda "privateKey",
+### imzalıda isteğe bağlı "senderPublicKey": beklenen gönderenin açık imza anahtarı)
+POST {{Encryption.API_HostAddress}}/api/Recipe/Decrypt
+Content-Type: application/json
+
+{
+  "cipherHex": "BURAYA share DEGERINI YAPISTIR",
+  "password": "cok-gizli-parola"
+}
+
+### Bütün tarifleri karşılaştır (48 tarif, aynı metinle; birkaç saniye sürer)
+POST {{Encryption.API_HostAddress}}/api/Recipe/Compare
+Content-Type: application/json
+
+{
+  "textBytes": 1024
+}

@@ -1,0 +1,56 @@
+.byte-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.byte-layout__strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--ant-color-fill-quaternary, rgba(140, 140, 140, 0.08));
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.byte-layout__part {
+  min-width: 0;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.byte-layout__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.byte-layout__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ant-color-border-secondary, rgba(140, 140, 140, 0.25));
+  font-size: 12px;
+  color: var(--ant-color-text-secondary, #8c8c8c);
+}
+
+.byte-layout__chip b {
+  color: var(--ant-color-text, inherit);
+  font-variant-numeric: tabular-nums;
+}
+
+.byte-layout__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex: 0 0 9px;
+}

@@ -1,0 +1,55 @@
+.trace-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.trace-table__row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: max-content;
+}
+
+.trace-table__label {
+  position: sticky;
+  left: 0;
+  flex: 0 0 auto;
+  min-width: 108px;
+  padding-inline-end: 8px;
+  font-size: 12px;
+  color: var(--ant-color-text-secondary, #8c8c8c);
+  background: var(--ant-color-bg-container, #fff);
+  z-index: 1;
+}
+
+.trace-table__cell {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border-radius: 5px;
+  background: var(--ant-color-fill-quaternary, rgba(140, 140, 140, 0.08));
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+
+.trace-table__cell--key,
+.trace-table__cell--shift {
+  background: transparent;
+  color: var(--ant-color-text-secondary, #8c8c8c);
+  font-size: 11px;
+}
+
+.trace-table__row--head .trace-table__cell {
+  font-weight: 600;
+}
+
+.trace-table__row--out .trace-table__cell {
+  background: color-mix(in srgb, var(--ant-color-primary, #5B6CFF) 14%, transparent);
+  font-weight: 600;
+}

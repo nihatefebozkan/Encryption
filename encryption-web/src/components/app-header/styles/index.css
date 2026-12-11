@@ -1,0 +1,28 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--ant-color-border-secondary, rgba(140, 140, 140, 0.25));
+  background: var(--ant-color-bg-container, #fff);
+}
+
+.app-header__left,
+.app-header__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.app-header__menu {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .app-header__menu {
+    display: inline-flex;
+  }
+}
